@@ -2,7 +2,18 @@
 
 * iBus는 32 bye로 이루어진 serial protocol
 * 최대 14개 채널에 대한 데이터를 보낼 수 있다.
+* Clean Flight에서는 10채널까지 현재 서포트하고 있음
+  * FS-IA4B
+  * FS-IA6B
+  * FS-IA10
+  * FS-IA10B 
 * 500 micro sec안에 모든 데이터가 전송이 되어야 한다.
+* Channels are always specified in the same order, regardless of your channel mapping.
+  * Roll is 0
+  * Pitch is 1
+  * Yaw is 2
+  * Throttle is 3.
+  * Aux channels are 4 onwards.
 
 | Index | 43217(2.4G)  | description |
 |------|--------------|----|
