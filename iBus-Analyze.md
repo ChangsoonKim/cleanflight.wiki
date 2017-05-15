@@ -22,7 +22,7 @@
 * Configuration에서 iBus를 사용한다고 설정이 필요
 
 ```c
-# rc_controls.h
+// rc_controls.h
 각 채널에 대한 정보가 나와있음
 ```
 
@@ -30,7 +30,7 @@
 
 #### Initialize 하는 부분
 ```c
-# src/main/rx/rx.c
+// src/main/rx/rx.c
 bool serialRxInit(const rxConfig_t *rxConfig, rxRuntimeConfig_t *rxRuntimeConfig) {
 
 ...
@@ -43,11 +43,45 @@ bool serialRxInit(const rxConfig_t *rxConfig, rxRuntimeConfig_t *rxRuntimeConfig
 
 ...
 
+// src/main/rx/ibus.c
+bool ibusInit(const rxConfig_t *rxConfig, rxRuntimeConfig_t *rxRuntimeConfig) {
+
+...
+
+serialPort_t *ibusPort = openSerialPort(portConfig->identifier,
+        FUNCTION_RX_SERIAL,
+        ibusDataReceive,
+        IBUS_BAUDRATE,
+        portShared ? MODE_RXTX : MODE_RX,
+        // SERIAL_NOT_INVERTED | (rxConfig->halfDuplex || portShared ? SERIAL_BIDIR : 0) 실제 컴퓨터와 연결해서 테스트 하기 위해서 Option을 바꿔서 처리했음
+        SERIAL_NOT_INVERTED
+        );
+}
+
+...
+
 }
 ```
 
 #### Rx Data Recieved 하는 부분
 ```c
-# src/main/rx/ibus.c
+// src/main/rx/ibus.c
 static void ibusDataReceive(uint16_t c);
+```
+
+
+#### Checksum 확인하는 부분
+```c
+// isChecksumOkIa6b 기준
+// src/main/telemetry/ibus_shared.c
+static uint16_t calculateChecksum(const uint8_t *ibusPacket, size_t packetLength)
+{
+    uint16_t checksum = 0xFFFF;
+    for (size_t i = 0; i < packetLength - IBUS_CHECKSUM_SIZE; i++) {
+        checksum -= ibusPacket[i];
+    }
+
+    return checksum;
+}
+
 ```
