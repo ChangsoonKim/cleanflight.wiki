@@ -85,3 +85,52 @@ static uint16_t calculateChecksum(const uint8_t *ibusPacket, size_t packetLength
 }
 
 ```
+
+#### RC Channel define
+```c
+// src/main/fc/fc_controls.h
+typedef enum rc_alias {
+    ROLL = 0,
+    PITCH,
+    YAW,
+    THROTTLE,
+    AUX1,
+    AUX2,
+    AUX3,
+    AUX4,
+    AUX5,
+    AUX6,
+    AUX7,
+    AUX8
+} rc_alias_e;
+
+```
+
+#### Data Update Processm
+
+> 실제 데이터가 전달되는 순서
+```
+iBus -> rcRaw -> rcData -? motor
+                        -> rcCommand
+```
+
+```c
+// main/fc/fc_core.c
+void processRx(timeUs_t currentTimeUs) {
+  
+  calculateRxChannelsAndUpdateFailsafe(currentTimeUs);
+    // 실제 controller에서 rcRaw Data로 옮기는 역활을 함
+    readRxChannelsApplyRanges();
+    // 실제 rcRaw -> rc Data로 옮김
+    // PWM, PPM방식이 아니면 DataDriven형식의 데이터 전송이라고 본다.
+    detectAndApplySignalLossBehaviour();
+}
+
+```
+
+
+#### Todo
+
+* rcData -> motor로 어떻게 전달해야 하는지에 대해서 찾아봐야함
+* Mixer를 통해서 어떻게 값이 결정되는지 알면 좋을듯
+
