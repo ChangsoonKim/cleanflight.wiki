@@ -26,11 +26,14 @@
 
 ### iBUS Protocol을 이용하기 위한 사전작업
 
-> 추후 이미지 넣기
-
 * Clean flights
 * Setup 에서 Port 설정
+![](https://cdn.channel.io/file/5919bb79bbfed51e-45c25378758af1be9c074200663f7173)
 * Configuration에서 iBus를 사용한다고 설정이 필요
+![](https://cdn.channel.io/file/5919bbf7581fe26c-bc72f37830190a4064d80760a1c85369)
+* Arm 설정 (시동을 거는것을 의미)
+![](https://cdn.channel.io/file/5919bc7caa4ef227-7471b7209b04b28c30266ce23e33fd2d)
+> 시동을 걸기위해서는 먼저 자이로센서가 켈리브레이션이 되어야 하고 드론이 평지에 있어야지만 정상적으로 Arming이 된다.
 
 ```c
 // rc_controls.h
